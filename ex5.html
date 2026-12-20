@@ -647,7 +647,9 @@ draw();
     // top bar identity + print header
     var who = $(".topbar .who");
     if (who) who.innerHTML = "<b>" + esc(user.name) + "</b> · ת״ז " + esc(user.id) + (user.email ? "<br>" + esc(user.email) : "") + ' · <a href="#" id="switch">החלפת משתמש</a>';
+    who && (who.innerHTML += ' · <a href="#" id="bk-save">⬇ גיבוי למכשיר</a> · <a href="#" id="bk-load">⬆ שחזור מגיבוי</a><input type="file" id="bk-file" accept=".json,application/json" hidden>');
     var sw = $("#switch"); if (sw) sw.onclick = function (e) { e.preventDefault(); store.del("stat_user"); location.reload(); };
+    backupUI();
     var ph = $(".print-head");
     if (ph) {
       var d = new Date().toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" });
@@ -668,6 +670,37 @@ draw();
     if (window.ExerciseReady) window.ExerciseReady(user);
     // print
     $$("[data-print]").forEach(function (b) { b.onclick = askPrint; });
+  }
+
+  function backupUI() {
+    var bs = $("#bk-save"), bl = $("#bk-load"), bf = $("#bk-file");
+    if (!bs || !bl || !bf) return;
+    function note(t) { var s = $(".saved"); if (s) { s.textContent = t; clearTimeout(saveTimer); saveTimer = setTimeout(function () { s.textContent = ""; }, 4000); } else alert(t); }
+    bs.onclick = function (e) {
+      e.preventDefault(); collect(); save();
+      var o = {}; Object.keys(groups).forEach(function (k) { o[k] = val(k); });
+      var blob = new Blob([JSON.stringify({ app: "stat-exercises", ex: EX, id: user.id, name: user.name, saved: new Date().toISOString(), answers: o })], { type: "application/json" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ex-" + EX + "-backup-" + user.id + ".json";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      note("✓ קובץ הגיבוי נשמר במכשיר");
+    };
+    bl.onclick = function (e) { e.preventDefault(); bf.value = ""; bf.click(); };
+    bf.onchange = function () {
+      var f = bf.files && bf.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        var d; try { d = JSON.parse(r.result); } catch (er) {}
+        if (!d || d.app !== "stat-exercises" || !d.answers) return alert("זה לא קובץ גיבוי תקין של התרגילים.");
+        if (String(d.ex) !== String(EX)) return alert("קובץ הגיבוי הזה שייך לתרגיל אחר (תרגיל " + d.ex + ").");
+        if (String(d.id) !== String(user.id) && !confirm("הגיבוי נשמר עבור ת״ז אחרת. לשחזר בכל זאת?")) return;
+        if (!confirm("השחזור יחליף את התשובות הנוכחיות בדף. להמשיך?")) return;
+        collect();
+        Object.keys(d.answers).forEach(function (k) { setVal(k, d.answers[k]); });
+        $("[data-save]").forEach(function (el) { el.dispatchEvent(new Event("restored")); });
+        sync(); save(); progress(); note("✓ התשובות שוחזרו");
+      };
+      r.readAsText(f);
+    };
   }
 
   var dlg;
