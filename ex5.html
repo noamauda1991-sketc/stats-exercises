@@ -398,7 +398,7 @@ window.EXERCISE_CONFIG = {
   //    (APIs & Services → Credentials → Create OAuth client ID). בשדה Authorized JavaScript origins
   //    יש להוסיף את כתובת האתר שבה הדפים מתארחים (למשל https://USERNAME.github.io).
   //    כל עוד השדה ריק — מוצג כפתור "כניסה למצב בדיקה" במקום Google.
-  GOOGLE_CLIENT_ID: "554500338295-0a7fepucac8q1h5bdt57aa5r1esn6nib.apps.googleusercontent.com",
+  GOOGLE_CLIENT_ID: "",
 
   // 2) הגבלה לדומיין מייל (אופציונלי), למשל "biu.ac.il" או "live.biu.ac.il". ריק = כל חשבון Google.
   ALLOWED_EMAIL_DOMAIN: "",
@@ -551,13 +551,13 @@ draw();
     g.id = "gate";
     g.innerHTML =
       '<div class="box" role="dialog" aria-label="כניסה">' +
-      '<img src="' + (document.body.dataset.root || "") + 'img/logo.png" alt="הפקולטה לרפואה, אוניברסיטת בר-אילן">' +
+      '<img src="' + ((document.querySelector(".hero img") || {}).src || (document.body.dataset.root || "") + "img/logo.png") + '" alt="הפקולטה לרפואה, אוניברסיטת בר-אילן">' +
       "<h2>כניסה לתרגיל</h2><p class='sub'>" + esc(EXTITLE) + "</p>" +
       '<label for="g-name">שם מלא</label><input id="g-name" type="text" autocomplete="name" placeholder="שם פרטי ושם משפחה">' +
       '<label for="g-id">מספר תעודת זהות</label><input id="g-id" type="text" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="9 ספרות" style="direction:ltr;text-align:right">' +
       '<div class="err" id="g-err" role="alert"></div>' +
       (CFG.GOOGLE_CLIENT_ID ? '<div class="or">לאחר מילוי הפרטים — התחברו עם חשבון Google</div><div class="gbtn" id="g-google"></div>' : "") +
-      (!CFG.GOOGLE_CLIENT_ID || CFG.ALLOW_DEMO_LOGIN ? '<div class="or">' + (CFG.GOOGLE_CLIENT_ID ? "או" : "Google עדיין לא הוגדר") + '</div><button class="btn ghost" id="g-demo" style="width:100%">כניסה במצב בדיקה (ללא Google)</button>' : "") +
+      (!CFG.GOOGLE_CLIENT_ID ? '<button class="btn" id="g-demo" style="width:100%;margin-top:14px">כניסה לתרגיל</button>' : (CFG.ALLOW_DEMO_LOGIN ? '<div class="or">או</div><button class="btn ghost" id="g-demo" style="width:100%">כניסה ללא Google</button>' : "")) +
       '<p class="small">הפרטים נשמרים רק בדפדפן שלכם ומודפסים בראש ה-PDF. הם לא נשלחים לשום שרת.</p></div>';
     document.body.appendChild(g);
     document.body.classList.add("locked");
