@@ -632,13 +632,7 @@ function tab(){
     who && (who.innerHTML += ' · <a href="#" id="bk-save">⬇ גיבוי למכשיר</a> · <a href="#" id="bk-load">⬆ שחזור מגיבוי</a><input type="file" id="bk-file" accept=".json,application/json" hidden>');
     var sw = $("#switch"); if (sw) sw.onclick = function (e) { e.preventDefault(); store.del("stat_user"); location.reload(); };
     backupUI();
-    var ph = $(".print-head");
-    if (ph) {
-      var d = new Date().toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" });
-      ph.querySelector(".ph-info").innerHTML =
-        "<tr><td>שם:</td><td><b>" + esc(user.name) + "</b></td><td>ת״ז:</td><td><b>" + esc(user.id) + "</b></td></tr>" +
-        "<tr><td>מייל:</td><td>" + (user.email ? esc(user.email) + " (Google)" : "—") + "</td><td>תאריך:</td><td>" + d + "</td></tr>";
-    }
+    stampHead(); window.addEventListener("beforeprint", stampHead);
     // mirrors
     $$("textarea[data-save]").forEach(function (t) {
       if (!(t.nextElementSibling && t.nextElementSibling.classList.contains("print-mirror"))) {
@@ -652,6 +646,15 @@ function tab(){
     if (window.ExerciseReady) window.ExerciseReady(user);
     // print
     $$("[data-print]").forEach(function (b) { b.onclick = askPrint; });
+  }
+
+  function stampHead() {
+    var ph = $(".print-head"); if (!ph || !user) return;
+    var n = new Date(), p = function (x) { return (x < 10 ? "0" : "") + x; };
+    var ts = p(n.getDate()) + "." + p(n.getMonth() + 1) + "." + n.getFullYear() + " · " + p(n.getHours()) + ":" + p(n.getMinutes()) + ":" + p(n.getSeconds());
+    ph.querySelector(".ph-info").innerHTML =
+      "<tr><td>שם:</td><td><b>" + esc(user.name) + "</b></td><td>ת״ז:</td><td><b>" + esc(user.id) + "</b></td></tr>" +
+      "<tr><td>חותמת זמן (סיום):</td><td colspan=\"3\"><b dir=\"ltr\">" + ts + "</b>" + (user.email ? " · " + esc(user.email) : "") + "</td></tr>";
   }
 
   function backupUI() {
