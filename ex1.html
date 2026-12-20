@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תרגיל 1 – דופק והיפותירואידיזם</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>/* עיצוב משותף לכל התרגילים — RTL, רספונסיבי (נייד / טאבלט / מחשב), והדפסה ל-PDF */
+:root{
+  --ink:#14213d; --muted:#5b6b7c; --bg:#f3f6f9; --card:#fff; --line:#d9e1e8;
+  --primary:#0b6e6e; --primary-d:#084f4f; --primary-l:#e3f3f2;
+  --accent:#d9731a; --accent-l:#fdf0e3; --danger:#b3261e; --ok:#2e7d32;
+  --radius:14px; --shadow:0 1px 2px rgba(20,33,61,.06),0 4px 14px rgba(20,33,61,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Heebo","Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.65}
+img{max-width:100%;height:auto}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 90px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:900px;margin:0 auto;padding:8px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.topbar .who{font-size:.85rem;color:var(--muted);flex:1;min-width:140px}
+.topbar .who b{color:var(--ink)}
+.progress{flex:1 1 180px;min-width:150px}
+.progress .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;background:var(--primary);transition:width .3s}
+.progress small{color:var(--muted);font-size:.78rem}
+.saved{font-size:.78rem;color:var(--ok);min-width:70px}
+.btn{appearance:none;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px;background:var(--primary);color:#fff;transition:background .15s}
+.btn:hover{background:var(--primary-d)}
+.btn.ghost{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
+.btn.ghost:hover{background:var(--primary-l)}
+.btn.small{padding:6px 12px;min-height:36px;font-size:.88rem}
+.btn.accent{background:var(--accent)}
+.btn.accent:hover{background:#b85d0e}
+
+/* ---------- header ---------- */
+.hero{display:flex;gap:18px;align-items:center;padding:26px 0 8px}
+.hero img{height:64px;width:auto}
+.hero h1{margin:0;font-size:1.7rem;line-height:1.25}
+.hero p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.back{display:inline-block;margin-top:10px;color:var(--primary);text-decoration:none;font-size:.9rem}
+
+/* ---------- parts & questions ---------- */
+.part{margin-top:34px}
+.part>h2{font-size:1.3rem;margin:0 0 12px;padding:10px 16px;background:var(--primary);color:#fff;border-radius:var(--radius)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin:14px 0}
+.card.info{background:var(--primary-l);border-color:#bfe3e0}
+.card.note{background:var(--accent-l);border-color:#f3d3b1}
+.q{display:flex;gap:14px;align-items:flex-start}
+.q .num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--primary-l);color:var(--primary-d);font-weight:700;display:grid;place-items:center;font-size:.95rem;margin-top:2px}
+.q .body{flex:1;min-width:0}
+.q .body>p:first-child{margin-top:0}
+.q .sub{margin:12px 0 4px;font-weight:600}
+.optional{display:inline-block;font-size:.75rem;background:var(--accent-l);color:var(--accent);border-radius:99px;padding:1px 9px;margin-inline-start:6px;font-weight:600}
+.hint{color:var(--muted);font-size:.9rem}
+.en{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;background:#f7f8fa;border-inline-start:4px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:.97rem;line-height:1.55}
+.en.q-en{border-inline-start-color:var(--accent)}
+details.card>summary{cursor:pointer;font-weight:700;color:var(--primary-d)}
+ul.clean{margin:6px 0;padding-inline-start:22px}
+
+textarea,input[type=text],input[type=number],select{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:112px;resize:vertical;line-height:1.55;overflow:hidden}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(11,110,110,.15)}
+input[type=number]{width:120px;text-align:center}
+select{width:auto;min-width:120px;max-width:100%}
+.inline{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.inline label{font-size:.92rem;color:var(--muted)}
+.print-mirror{display:none}
+
+/* multiple choice */
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;background:#fff;min-height:44px}
+.opt:hover{border-color:var(--primary)}
+.opt input{margin-top:5px;width:20px;height:20px;accent-color:var(--primary);flex:0 0 auto}
+.opt:has(input:checked){border-color:var(--primary);background:var(--primary-l);font-weight:500}
+.opt.checked{border-color:var(--primary);background:var(--primary-l)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.t{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
+table.t th,table.t td{border:1px solid var(--line);padding:7px 10px;text-align:center}
+table.t th{background:#eef3f6}
+table.t td.l{text-align:start}
+table.ltr{direction:ltr}
+table.ltr td.l{text-align:left}
+
+/* figures */
+figure{margin:14px 0;text-align:center}
+figure img{border:1px solid var(--line);border-radius:10px;background:#fff;cursor:zoom-in;max-height:80vh}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
+
+/* widgets */
+.widget{background:linear-gradient(180deg,#fff,#f8fbfb);border:1.5px solid #bfe3e0;border-radius:var(--radius);padding:16px 18px;margin:16px 0;box-shadow:var(--shadow)}
+.widget>h3{margin:0 0 4px;font-size:1.08rem;color:var(--primary-d)}
+.widget>h3::before{content:"🧪 ";}
+.widget .desc{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+.widget svg{width:100%;height:auto;display:block;direction:ltr;touch-action:manipulation}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0}
+.ctl label{display:flex;gap:8px;align-items:center;font-size:.92rem}
+.ctl input[type=range]{width:160px;accent-color:var(--primary)}
+.ctl .val{min-width:3ch;font-weight:700;color:var(--primary-d)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1.5px solid var(--primary);color:var(--primary);background:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer;min-height:38px}
+.chip.on,.chip:hover{background:var(--primary);color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:.88rem;min-width:92px}
+.stat b{display:block;font-size:1.1rem;color:var(--primary-d)}
+.readout{background:#fff;border:1px dashed var(--primary);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:.95rem}
+.widget .tag{display:inline-block;background:var(--primary-l);color:var(--primary-d);border-radius:6px;padding:1px 8px;font-size:.8rem}
+
+/* ---------- gate ---------- */
+#gate{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#0b6e6e,#14213d);display:grid;place-items:center;padding:16px;overflow:auto}
+#gate .box{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:26px 24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#gate img{height:56px;display:block;margin:0 auto 8px}
+#gate h2{margin:6px 0 2px;text-align:center;font-size:1.3rem}
+#gate p.sub{margin:0 0 14px;text-align:center;color:var(--muted);font-size:.92rem}
+#gate label{display:block;font-weight:600;margin:10px 0 4px;font-size:.92rem}
+#gate .err{color:var(--danger);font-size:.88rem;min-height:1.3em;margin:8px 0 0}
+#gate .or{text-align:center;color:var(--muted);font-size:.82rem;margin:10px 0}
+#gate .gbtn{display:flex;justify-content:center;min-height:44px}
+#gate .small{font-size:.78rem;color:var(--muted);margin-top:12px;text-align:center}
+body.locked .wrap,body.locked .topbar{filter:blur(8px);pointer-events:none;user-select:none}
+
+/* lightbox & dialog */
+#lightbox{position:fixed;inset:0;background:rgba(10,18,30,.92);z-index:90;display:none;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}
+#lightbox.on{display:block}
+#lightbox img{display:block;margin:0 auto;max-width:none;width:min(1500px,200vw);background:#fff}
+#lightbox .x{position:fixed;top:12px;left:12px;background:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:1.4rem;cursor:pointer;z-index:2}
+dialog{border:0;border-radius:16px;padding:22px;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,18,30,.5)}
+dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+
+.print-head{display:none}
+.submit-card{text-align:center}
+.submit-card ol{text-align:start;display:inline-block;margin:8px 0}
+
+/* index */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+.ex-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;text-decoration:none;color:inherit;display:block;transition:transform .15s,box-shadow .15s}
+.ex-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(20,33,61,.12)}
+.ex-card .n{width:42px;height:42px;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.2rem}
+.ex-card h3{margin:10px 0 4px;font-size:1.1rem}
+.ex-card p{margin:0;color:var(--muted);font-size:.9rem}
+.ex-card .st{margin-top:10px;font-size:.82rem;color:var(--primary-d);font-weight:600}
+
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .hero{flex-direction:column;align-items:flex-start;gap:8px}
+  .hero h1{font-size:1.4rem}
+  .q{flex-direction:column;gap:6px;align-items:stretch}
+  .q .body{width:100%;max-width:100%}
+  .card{padding:14px}
+  .ctl input[type=range]{width:130px}
+}
+
+/* ---------- print / PDF ---------- */
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  body{background:#fff;font-size:11pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topbar,.widget:not(.answer-widget),#gate,#lightbox,.submit-card,.back,.no-print,.hero .back,.btn{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .print-head{display:block;border-bottom:2px solid var(--primary);padding-bottom:8px;margin-bottom:10px}
+  .print-head .ph-row{display:flex;gap:14px;align-items:center}
+  .print-head img{height:46px}
+  .print-head h1{font-size:15pt;margin:0}
+  .print-head table{margin-top:6px;font-size:10.5pt;border-collapse:collapse}
+  .print-head td{padding:1px 14px 1px 0}
+  .hero{display:none}
+  .card,.widget{box-shadow:none;break-inside:avoid}
+  .part>h2{background:#fff;color:var(--primary-d);border-bottom:2px solid var(--primary);border-radius:0;padding:4px 0;break-after:avoid}
+  .q{break-inside:avoid}
+  textarea{display:none!important}
+  .print-mirror{display:block;white-space:pre-wrap;border:1px solid #9aa7b3;border-radius:6px;padding:6px 10px;min-height:22mm;margin-top:6px;font-size:11pt;background:#fff}
+  figure{break-inside:avoid}
+  figure img{max-height:120mm;border:0}
+  input,select{border:1px solid #9aa7b3!important;box-shadow:none!important}
+  .opt{break-inside:avoid;border:1px solid #cfd8df}
+  .opt.checked,.opt:has(input:checked){background:#d8efed!important;border:2px solid var(--primary)}
+  details>summary{list-style:none}
+  details:not([open])>*:not(summary){display:block}
+}
+</style>
+</head>
+<body data-ex="1" data-title="תרגיל 1 – דופק והיפותירואידיזם">
+
+<div class="topbar"><div class="topbar-in">
+  <div class="who"></div>
+  <div class="progress"><div class="bar"><i></i></div><small></small></div>
+  <span class="saved"></span>
+  <button class="btn" data-print>💾 שמירה כ-PDF</button>
+</div></div>
+
+<div class="wrap">
+<div class="print-head"><div class="ph-row"><img src="data:image/png;base64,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" alt=""><div><h1>תרגיל 1 – דופק והיפותירואידיזם</h1><div>סטטיסטיקה לרפואנים</div></div></div><table class="ph-info"></table></div>
+
+<header class="hero">
+  <img src="data:image/png;base64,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" alt="הפקולטה לרפואה, אוניברסיטת בר-אילן">
+  <div><h1>תרגיל 1 – דופק והיפותירואידיזם</h1><p>סטטיסטיקה לרפואנים · סוגי משתנים, התפלגויות, התפלגות נורמלית ורווח בר סמך</p></div>
+</header>
+
+<div class="card info no-print">
+  <b>איך עובדים כאן?</b> עונים בתיבות הטקסט (הכול נשמר אוטומטית במכשיר), משחקים בכלים האינטראקטיביים 🧪 כדי להבין את הרעיונות,
+  ובסוף לוחצים <b>״שמירה כ-PDF״</b> ומעלים את הקובץ למודל.
+</div>
+
+<!-- ======================= חלק ראשון ======================= -->
+<section class="part">
+<h2>חלק ראשון – הדופק שלנו: מבט על התפלגויות</h2>
+
+<div class="card">
+  <p style="margin-top:0">בחלק זה תעבדו עם <b>שני מדגמים מוכנים</b> – אין צורך למדוד או לאסוף שום דבר.</p>
+  <ul class="clean">
+    <li><b>מדגם 1:</b> דופק במנוחה (PPM – פעימות לדקה) של 80 סטודנטים לרפואה, שנמדד בעזרת מישוש הדופק וספירת פעימות ברבע דקה והכפלה בארבע. לכל סטודנט יש גם: קוד משתתף, גיל, מין (0 – זכר, 1 – נקבה) ופעילות גופנית (0 – ללא, 1 – פעם בשבוע, 2 – 2–3 פעמים בשבוע, 3 – מעל 4 פעמים בשבוע).</li>
+    <li><b>מדגם 2:</b> משך השהייה בחדר מיון (בשעות) של 80 מטופלים.</li>
+  </ul>
+</div>
+
+<details class="card" open>
+  <summary>הסבר קליני – דופק והיפותירואידיזם</summary>
+  <p>באבחון רפואי נשענים על <b>תסמינים</b> (מה שהמטופל מתאר: חולשה, כאב, בחילה) ועל <b>סימנים</b> (מה שמזהים בבדיקה: חוורון, קולות נשימה לא תקינים, בצקת).
+  ארבעה סימנים נחשבים <b>״סימנים חיוניים״</b> (vital signs): חום, דופק, לחץ דם ומספר נשימות בדקה (יש המוסיפים עצמת כאב). הם יכולים לרמז ואף לאפשר אבחנה של מחלות רבות, בעיקר מסוכנות.</p>
+  <p>דופק גבוה מדי = <span dir="ltr">tachycardia</span>, נמוך מדי = <span dir="ltr">bradycardia</span>.
+  סיבות לדופק גבוה: התרגשות, מאמץ (מצבים שאינם מחלה), חום, התייבשות, אובדן דם, אנמיה, הפרעה בחמצון הדם (למשל תסחיף ריאתי) ועוד.
+  סיבות לדופק נמוך: כושר גבוה במיוחד, הפרעות קצב, היפותירואידיזם ועוד.</p>
+  <p><b>באוכלוסייה הכללית ממוצע הדופק הוא 80 וסטיית התקן 10.</b></p>
+</details>
+
+<!-- ---------- מעבדת התפלגויות ---------- -->
+<div class="widget" id="w-lab">
+  <h3>מעבדת התפלגויות – איך נראים נתונים ״אמיתיים״?</h3>
+  <p class="desc">בחרו צורת התפלגות, שנו את גודל המדגם ולחצו ״דגימה חדשה״. שימו לב: לאן נמשך הממוצע ביחס לחציון?</p>
+  <div class="chips" id="lab-shapes"></div>
+  <div class="ctl">
+    <label>גודל מדגם: <input type="range" id="lab-n" min="20" max="2000" step="10" value="400"><span class="val" id="lab-nv">400</span></label>
+    <label><input type="checkbox" id="lab-norm"> עקומה נורמלית מותאמת</label>
+    <button class="btn small ghost" id="lab-new">🎲 דגימה חדשה</button>
+  </div>
+  <div id="lab-chart"></div>
+  <div class="stats" id="lab-stats"></div>
+  <div class="readout" id="lab-read"></div>
+  <p class="hint" id="lab-ex"></p>
+</div>
+
+<div class="widget" id="w-outlier">
+  <h3>ממוצע מול חציון – מה עושה ערך חריג אחד?</h3>
+  <p class="desc">15 מטופלים עם דופק סביב 70–76. הוסיפו מטופל נוסף וגררו את הדופק שלו. מה זז – הממוצע, החציון, או שניהם?</p>
+  <div class="ctl">
+    <label><input type="checkbox" id="out-on" checked> הוספת מטופל 16</label>
+    <label>הדופק שלו: <input type="range" id="out-v" min="55" max="190" value="150"><span class="val" id="out-vv">150</span></label>
+  </div>
+  <div id="out-chart"></div>
+  <div class="stats" id="out-stats"></div>
+</div>
+
+<div class="widget" id="w-guess">
+  <h3>אתגר זיהוי: איזו התפלגות זו?</h3>
+  <p class="desc">מוצג היסטוגרמה ללא כותרת. זהו את הצורה – ובדקו את עצמכם.</p>
+  <div id="g-chart"></div>
+  <div class="chips" id="g-opts"></div>
+  <div class="readout" id="g-msg">לחצו על אחת האפשרויות.</div>
+  <button class="btn small ghost" id="g-next">הבא ←</button> <span class="hint" id="g-score"></span>
+</div>
+
+<!-- ---------- מדגמים מוכנים ---------- -->
+<div class="widget" id="w-class">
+  <h3>המדגמים</h3>
+  <p class="desc">בחרו מדגם, וכוונו את רוחב העמודות בהיסטוגרמה. מעל כל עמודה מופיע מספר התצפיות בה. מתחת מופיעים הנתונים הגולמיים, ממוינים מהנמוך לגבוה.</p>
+  <div class="chips" id="sm-tabs"><button class="chip on" data-k="1">מדגם 1 – דופק (PPM)</button><button class="chip" data-k="2">מדגם 2 – משך שהייה במיון (שעות)</button></div>
+  <div class="ctl">
+    <label>רוחב עמודה: <input type="range" id="sm-bw" min="1" max="12" step="1" value="5"><span class="val" id="sm-bwv">5</span></label>
+    <label><input type="checkbox" id="sm-norm"> עקומה נורמלית מותאמת</label>
+  </div>
+  <div id="sm-chart"></div>
+  <div class="stats" id="sm-stats"></div>
+  <details><summary class="hint" style="cursor:pointer">הנתונים הגולמיים (ממוינים)</summary><div class="tbl-wrap" style="max-height:280px;overflow:auto"><table class="t" id="sm-tbl"></table></div></details>
+</div>
+
+<div class="card q"><div class="num">1</div><div class="body">
+  <p>איזה סוג משתנה כל אחד מהמשתנים בטבלת הנתונים של מדגם 1? בחרו עבור כל משתנה (איכותי/כמותי · סולם מדידה · רציף/בדיד).</p>
+  <div class="tbl-wrap"><table class="t" id="vtbl">
+    <tr><th>משתנה</th><th>איכותי / כמותי</th><th>סולם מדידה</th><th>רציף / בדיד</th></tr>
+  </table></div>
+</div></div>
+
+<div class="card q"><div class="num">2</div><div class="body">
+  <p>הסתכלו על ההיסטוגרמה של הדופק במדגם 1 ועל ההיסטוגרמה של משך השהייה במדגם 2 (אפשר לשחק ברוחב העמודות). איזה סוג התפלגות מתאר כל אחד מהם? האם אחד מהם (או שניהם) מתפלג נורמלית?</p>
+  <label class="hint" for="p1q2a">מדגם 1 (דופק):</label>
+  <textarea id="p1q2a" data-save dir="auto" style="min-height:80px" placeholder="הסבירו במילים שלכם…"></textarea>
+  <label class="hint" for="p1q2b" style="display:block;margin-top:8px">מדגם 2 (משך שהייה):</label>
+  <textarea id="p1q2b" data-save dir="auto" style="min-height:80px"></textarea>
+</div></div>
+
+<div class="card q"><div class="num">3</div><div class="body">
+  <p>האם הממוצע במדגם 2 (משך שהייה בחדר מיון) גבוה מהחציון? כיצד ניתן לדעת זאת מתוך הסתכלות בהיסטוגרמה? ומה אפשר לומר על הממוצע והחציון במדגם 1?</p>
+  <textarea id="p1q3" data-save dir="auto"></textarea>
+</div></div>
+
+<div class="card q"><div class="num">4</div><div class="body">
+  <p>במדגם 1: באיזה עשירון נמצאת סטודנטית שהדופק שלה 92? <span class="hint">(אפשר לעזור בהיסטוגרמה ובנתונים הממוינים.)</span></p>
+  <div class="inline"><label for="p1q4n">עשירון מספר:</label><input type="number" id="p1q4n" data-save min="1" max="10"></div>
+  <textarea id="p1q4" data-save dir="auto" placeholder="איך הגעתם לתשובה?"></textarea>
+</div></div>
+
+<div class="card q"><div class="num">5</div><div class="body">
+  <p>היפותירואידיזם יכול להתבטא בדופק איטי. נגדיר את הנורמה עבור סטודנטים לרפואה ככל הערכים מלבד 2.5% הנמוכים ביותר ו-2.5% הגבוהים ביותר. נסו להבין לפי מדגם 1 (80 סטודנטים) <b>לכמה סטודנטים יש דופק חריג נמוך?</b></p>
+  <div class="inline"><label for="p1q5n">מספר סטודנטים:</label><input type="number" id="p1q5n" data-save min="0"></div>
+  <p>באותם סטודנטים, מהם ההסברים האפשריים לדופק נמוך זה?</p>
+  <textarea id="p1q5" data-save dir="auto"></textarea>
+</div></div>
+</section>
+
+<!-- ======================= חלק שני ======================= -->
+<section class="part">
+<h2>חלק שני – היפותירואידיזם תת-קליני</h2>
+<div class="card">
+  <p style="margin-top:0">היפותירואידיזם היא מחלה שבה לגוף יש מעט מדי מהורמון בלוטת התריס (תירוקסין). התסמינים: עייפות קיצונית, עלייה במשקל, אי-סבילות לקור, עצירות, יובש בעור, נשירת שיער ואיטיות כללית.</p>
+  <p>האבחנה נעשית בבדיקת <b>TSH</b> (thyrotropin) – הורמון משוב: כשרמת התירוקסין נמוכה, הגוף מפריש יותר TSH. לכן אצל רוב החולים TSH מוגבר.</p>
+  <p>אך יש קבוצה גדולה עם TSH מוגבר מעט בלבד (בין 4 ל-10) ורמת תירוקסין תקינה – <b>״היפותירואידיזם תת-קליני״</b>. בהיפותירואידיזם ברור הטיפול הוא תירוקסין בכדורים; לגבי תת-קליני יש ויכוח, בעיקר כשהמטופל מתלונן על עייפות.</p>
+  <p>ב-2017 פורסם מחקר RCT: מטופלים עם היפותירואידיזם תת-קליני חולקו באקראי לטיפול בתירוקסין או לפלצבו. חלק מהתוצאות (ערוך מעט):</p>
+  <div class="en">The mean age of the patients was 74.4 years, and 396 patients (53.7%) were women. The mean (±SD) thyrotropin level was 6.40±2.01 mIU per liter at baseline; at 1 year, this level had decreased to 5.48 mIU per liter in the placebo group, as compared with 3.63 mIU per liter in the levothyroxine group (P&lt;0.001), at a median dose of 50 μg.</div>
+  <div class="en">… the mean change at 1 year in Tiredness score was measured in both groups. Between-group difference in this change was 0.4; 95% CI, −2.1 to 2.9. (tiredness score = scale with values from 0–100 according to questionnaire).</div>
+</div>
+
+<div class="widget" id="w-norm">
+  <h3>עקומה נורמלית – שטחים והסתברויות</h3>
+  <p class="desc">שנו ממוצע, סטיית תקן וסף, וראו איזה חלק מהאוכלוסייה נמצא מעל / מתחת לסף. הקווים המקווקווים הם ±1, ±2, ±3 סטיות תקן.</p>
+  <div class="chips"><button class="chip" data-m="6.4" data-s="2.01" data-x="10.4">TSH במחקר</button><button class="chip" data-m="80" data-s="10" data-x="100">דופק באוכלוסייה</button></div>
+  <div class="ctl">
+    <label>ממוצע <input type="number" id="n-m" value="6.4" step="0.1" style="width:90px"></label>
+    <label>סטיית תקן <input type="number" id="n-s" value="2.01" step="0.1" min="0.1" style="width:90px"></label>
+    <label>סף x <input type="number" id="n-x" value="10.4" step="0.1" style="width:90px"></label>
+    <label><select id="n-dir"><option value="gt">מעל הסף</option><option value="lt">מתחת לסף</option></select></label>
+  </div>
+  <div id="n-chart"></div>
+  <div class="readout" id="n-read"></div>
+</div>
+
+<div class="card q"><div class="num">1</div><div class="body">
+  <p>מהי סטיית התקן עבור TSH בתחילת המחקר?</p>
+  <input type="text" id="p2q1" data-save dir="auto" placeholder="תשובה קצרה">
+</div></div>
+
+<div class="card q"><div class="num">2</div><div class="body">
+  <p>נניח שההתפלגות של ערכי TSH בתחילת המחקר הייתה <b>לגמרי נורמלית</b>. לאיזה אחוז מהמשתתפים היה TSH גבוה מ-10.4 בתחילת המחקר? ולאיזה אחוז היה TSH גבוה מ-12.43?</p>
+  <div class="inline"><label for="p2q2a">מעל 10.4:</label><input type="number" id="p2q2a" data-save step="any"> %
+    <label for="p2q2b" style="margin-inline-start:14px">מעל 12.43:</label><input type="number" id="p2q2b" data-save step="any"> %</div>
+  <textarea id="p2q2" data-save dir="auto" placeholder="הראו כיצד חישבתם (למשל ציון תקן)…"></textarea>
+</div></div>
+
+<div class="card q"><div class="num">3</div><div class="body">
+  <p>מה היה המשתנה ששימש כתוצא (outcome) העיקרי במחקר לפי הפסקה השנייה?</p>
+  <textarea id="p2q3" data-save dir="auto"></textarea>
+</div></div>
+
+<div class="card q"><div class="num">4</div><div class="body">
+  <p>איזה מבחן סטטיסטי לדעתכם שימש לבדיקת ההבדל בין שתי הקבוצות במשתנה זה?</p>
+  <textarea id="p2q4" data-save dir="auto"></textarea>
+</div></div>
+
+<div class="card note"><b>מכאן:</b> העייפות (על סולם 0–100) החמירה מעט יותר בקבוצת הטיפול (לפי השורה האחרונה בציטוט שלמעלה).</div>
+
+<div class="widget" id="w-ci">
+  <h3>רווח בר סמך מול משמעות קלינית</h3>
+  <p class="desc">הקו הכחול הוא רווח הסמך להפרש בין הקבוצות. בחרו בעצמכם מהו ההפרש הקטן ביותר שהיה נחשב משמעותי קלינית (Δ), וראו אילו אזורים הרווח מכסה. ציון עייפות גבוה = יותר עייפות; הפרש חיובי = החמרה בקבוצת הטיפול.</p>
+  <div class="chips"><button class="chip" data-e="0.4" data-l="-2.1" data-h="2.9">תוצאות המחקר</button><button class="chip" data-e="0.4" data-l="-20" data-h="29">סעיף 10 (רשות)</button></div>
+  <div class="ctl">
+    <label>הפרש <input type="number" id="c-e" value="0.4" step="0.1" style="width:90px"></label>
+    <label>גבול תחתון <input type="number" id="c-l" value="-2.1" step="0.1" style="width:90px"></label>
+    <label>גבול עליון <input type="number" id="c-h" value="2.9" step="0.1" style="width:90px"></label>
+    <label>Δ משמעותי קלינית: <input type="range" id="c-d" min="1" max="30" value="10"><span class="val" id="c-dv">10</span></label>
+  </div>
+  <div id="c-chart"></div>
+  <div class="readout" id="c-read"></div>
+</div>
+
+<div class="card q"><div class="num">5</div><div class="body">
+  <p>מה היה ההבדל במידת ההחמרה בין קבוצת הפלצבו לקבוצת הטיפול? האם להבדל בגודל כזה יש משמעות קלינית?</p>
+  <textarea id="p2q5" data-save dir="auto"></textarea>
+</div></div>
+<div class="card q"><div class="num">6</div><div class="body">
+  <p>האם הבדל זה מובהק סטטיסטית?</p>
+  <textarea id="p2q6" data-save dir="auto"></textarea>
+</div></div>
+<div class="card q"><div class="num">7</div><div class="body">
+  <p>מה משמעות רווח הסמך להבדל זה?</p>
+  <textarea id="p2q7" data-save dir="auto"></textarea>
+</div></div>
+<div class="card q"><div class="num">8</div><div class="body">
+  <p>האם ייתכן שבסופו של דבר מדובר בטיפול מזיק? האם ייתכן שהטיפול מועיל? התייחסו לאי-ודאות!</p>
+  <textarea id="p2q8" data-save dir="auto"></textarea>
+</div></div>
+<div class="card q"><div class="num">9</div><div class="body">
+  <p>האם ייתכן (בסבירות 95%) שלטיפול יש אפקט מועיל בצורה שיש לה משמעות קלינית (תועלת אמיתית למטופל)?</p>
+  <textarea id="p2q9" data-save dir="auto"></textarea>
+</div></div>
+<div class="card q"><div class="num">10</div><div class="body">
+  <p><span class="optional">רשות – אם יש זמן</span> אילו היו התוצאות שונות ומופיעות כך:</p>
+  <div class="en">Between-group difference in this change was 0.4; 95% CI, −20 to 29. (tiredness score = scale with values from 0–100 according to questionnaire)</div>
+  <p>איך תענו על סעיפים 8 ו-9 הפעם?</p>
+  <textarea id="p2q10" data-save dir="auto"></textarea>
+</div></div>
+</section>
+
+<div class="card submit-card info no-print">
+  <h3 style="margin-top:0">סיימתם? 🎉</h3>
+  <ol>
+    <li>לחצו על <b>״💾 שמירה כ-PDF״</b> (בסרגל העליון).</li>
+    <li>בחלון ההדפסה בחרו <b>״שמירה כ-PDF״ / Save as PDF</b>. באייפד/אייפון: ״שתף״ ← ״שמור בקבצים״ (או לחיצה בשתי אצבעות על התצוגה המקדימה).</li>
+    <li>העלו את הקובץ להגשה במודל.</li>
+  </ol>
+  <button class="btn" data-print>💾 שמירה כ-PDF</button>
+</div>
+</div>
+
+<script>/* ===== הגדרות — את הקובץ הזה (ורק אותו) צריך לערוך ===== */
+window.EXERCISE_CONFIG = {
+  // 1) כניסה עם Google: יש להדביק כאן Client ID מסוג "Web application" מ-Google Cloud Console
+  //    (APIs & Services → Credentials → Create OAuth client ID). בשדה Authorized JavaScript origins
+  //    יש להוסיף את כתובת האתר שבה הדפים מתארחים (למשל https://USERNAME.github.io).
+  //    כל עוד השדה ריק — מוצג כפתור "כניסה למצב בדיקה" במקום Google.
+  GOOGLE_CLIENT_ID: "",
+
+  // 2) הגבלה לדומיין מייל (אופציונלי), למשל "biu.ac.il" או "live.biu.ac.il". ריק = כל חשבון Google.
+  ALLOWED_EMAIL_DOMAIN: "",
+
+  // 3) האם לאפשר כניסה ללא Google (מצב בדיקה). לפני פרסום לסטודנטים — לשנות ל-false.
+  ALLOW_DEMO_LOGIN: true,
+
+  // 4) בדיקת ספרת ביקורת בתעודת זהות ישראלית
+  STRICT_ID_CHECK: true,
+
+  COURSE: "סטטיסטיקה לרפואנים"
+};
+</script>
+<script>/* כלים משותפים לווידג'טים האינטראקטיביים (SVG, התפלגויות, סטטיסטיקה תיאורית) */
+window.W = (function () {
+  "use strict";
+  var W = {};
+  W.rng = function (seed) { var a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+  W.randn = function (r) { var u = 0, v = 0; while (!u) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  W.pdf = function (x, m, s) { var z = (x - m) / s; return Math.exp(-0.5 * z * z) / (s * Math.sqrt(2 * Math.PI)); };
+  W.erf = function (x) { var s = x < 0 ? -1 : 1; x = Math.abs(x); var t = 1 / (1 + 0.3275911 * x); var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return s * y; };
+  W.cdf = function (x, m, s) { return 0.5 * (1 + W.erf((x - m) / (s * Math.SQRT2))); };
+  W.mean = function (a) { return a.reduce(function (p, c) { return p + c; }, 0) / a.length; };
+  W.sd = function (a) { var m = W.mean(a); return Math.sqrt(a.reduce(function (p, c) { return p + (c - m) * (c - m); }, 0) / (a.length - 1)); };
+  W.sorted = function (a) { return a.slice().sort(function (x, y) { return x - y; }); };
+  W.quantile = function (s, p) { var i = (s.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return s[lo] + (s[hi] - s[lo]) * (i - lo); };
+  W.median = function (a) { return W.quantile(W.sorted(a), 0.5); };
+  W.skew = function (a) { var m = W.mean(a), n = a.length, s2 = 0, s3 = 0; a.forEach(function (x) { s2 += Math.pow(x - m, 2); s3 += Math.pow(x - m, 3); }); s2 /= n; s3 /= n; return s3 / Math.pow(s2, 1.5); };
+  W.fmt = function (x, d) { return (Math.round(x * Math.pow(10, d == null ? 1 : d)) / Math.pow(10, d == null ? 1 : d)).toString(); };
+  W.lin = function (d0, d1, r0, r1) { return function (x) { return r0 + (x - d0) * (r1 - r0) / (d1 - d0); }; };
+  W.$ = function (s, r) { return (r || document).querySelector(s); };
+  W.$$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  /* SVG מחרוזתי קטן */
+  W.svg = function (w, h) {
+    var parts = [];
+    return {
+      w: w, h: h,
+      add: function (s) { parts.push(s); return this; },
+      line: function (x1, y1, x2, y2, st, extra) { parts.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (st || "#334") + '" ' + (extra || "") + "/>"); return this; },
+      rect: function (x, y, w_, h_, fill, extra) { parts.push('<rect x="' + x + '" y="' + y + '" width="' + Math.max(0, w_) + '" height="' + Math.max(0, h_) + '" fill="' + fill + '" ' + (extra || "") + "/>"); return this; },
+      text: function (x, y, t, extra) { parts.push('<text x="' + x + '" y="' + y + '" font-family="Heebo,Arial,sans-serif" font-size="13" fill="#14213d" ' + (extra || "") + ">" + t + "</text>"); return this; },
+      html: function () { return '<svg viewBox="0 0 ' + w + " " + h + '" xmlns="http://www.w3.org/2000/svg" role="img">' + parts.join("") + "</svg>"; }
+    };
+  };
+  /* ציר X תחתון */
+  W.xAxis = function (s, sc, y, ticks, label) {
+    s.line(sc(ticks[0]), y, sc(ticks[ticks.length - 1]), y, "#556");
+    ticks.forEach(function (t) { s.line(sc(t), y, sc(t), y + 5, "#556"); s.text(sc(t), y + 20, t, 'text-anchor="middle"'); });
+    if (label) s.text((sc(ticks[0]) + sc(ticks[ticks.length - 1])) / 2, y + 40, label, 'text-anchor="middle" font-weight="600"');
+  };
+  W.yAxis = function (s, sc, x, ticks, label) {
+    s.line(x, sc(ticks[0]), x, sc(ticks[ticks.length - 1]), "#556");
+    ticks.forEach(function (t) { s.line(x - 5, sc(t), x, sc(t), "#556"); s.text(x - 8, sc(t) + 4, t, 'text-anchor="end"'); });
+    if (label) s.add('<text transform="translate(14,' + ((sc(ticks[0]) + sc(ticks[ticks.length - 1])) / 2) + ') rotate(-90)" text-anchor="middle" font-family="Heebo,Arial" font-size="13" font-weight="600" fill="#14213d">' + label + "</text>");
+  };
+  W.histogram = function (data, lo, hi, nb) {
+    var bins = new Array(nb).fill(0), bw = (hi - lo) / nb;
+    data.forEach(function (x) { var i = Math.floor((x - lo) / bw); if (i === nb) i--; if (i >= 0 && i < nb) bins[i]++; });
+    return { bins: bins, bw: bw, lo: lo };
+  };
+  W.niceTicks = function (lo, hi, n) {
+    var step = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step))), r = step / mag;
+    step = (r < 1.5 ? 1 : r < 3.5 ? 2 : r < 7.5 ? 5 : 10) * mag;
+    var out = [], t = Math.ceil(lo / step) * step; for (; t <= hi + 1e-9; t += step) out.push(Math.round(t / step) * step); return out;
+  };
+  return W;
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var $=W.$, $$=W.$$;
+function el(id){return document.getElementById(id);}
+
+/* ---------- טבלת סוגי משתנים ---------- */
+var VARS=[["Code (קוד משתתף)","nick"],["PPM (דופק)","ppm"],["AGE (גיל)","age"],["SEX (מין)","sex"],["Physical Activity (פעילות גופנית)","act"]];
+var vt=el("vtbl");
+VARS.forEach(function(v){
+  var tr=document.createElement("tr");
+  tr.innerHTML='<td class="l"><b>'+v[0]+'</b></td>'+
+   '<td><select id="v_'+v[1]+'_a" data-save><option value="">בחרו…</option><option>איכותי</option><option>כמותי</option></select></td>'+
+   '<td><select id="v_'+v[1]+'_b" data-save><option value="">בחרו…</option><option>שמי (נומינלי)</option><option>סדר (אורדינלי)</option><option>רווח (אינטרוולי)</option><option>מנה / יחס</option></select></td>'+
+   '<td><select id="v_'+v[1]+'_c" data-save><option value="">בחרו…</option><option>רציף</option><option>בדיד</option></select></td>';
+  vt.appendChild(tr);
+});
+
+/* ---------- מעבדת התפלגויות ---------- */
+var SHAPES={
+  normal:{name:"פעמון (נורמלית)",ex:"דוגמאות: גובה, לחץ דם סיסטולי באוכלוסייה בריאה, דופק במנוחה בקבוצה הומוגנית."},
+  right:{name:"זנב ימינה (אסימטריה חיובית)",ex:"דוגמאות: משך אשפוז בימים, הכנסה, רמת CRP, זמן המתנה בחדר מיון – רוב הערכים נמוכים ומעטים גבוהים מאוד."},
+  left:{name:"זנב שמאלה (אסימטריה שלילית)",ex:"דוגמאות: ציון במבחן קל, גיל בפטירה, סטורציית חמצן בקרב אנשים בריאים – רוב הערכים גבוהים ומעטים נמוכים מאוד."},
+  bimodal:{name:"דו-שיאית",ex:"דוגמאות: גיל באבחון מחלה עם שני שיאים (נוער ומבוגרים), שילוב של שתי אוכלוסיות שונות במדגם אחד (למשל גברים ונשים בגובה)."},
+  uniform:{name:"אחידה",ex:"דוגמאות: יום הולדת בשנה, מספר שמתקבל מהטלת קובייה הוגנת."}
+};
+function gen(shape,n,r){
+  var a=[],z,x;
+  for(var i=0;i<n;i++){
+    z=W.randn(r);
+    if(shape==="normal")x=50+12*z;
+    else if(shape==="right")x=15+17*Math.exp(0.55*z)-17;
+    else if(shape==="left")x=100-(15+17*Math.exp(0.55*z)-17);
+    else if(shape==="bimodal")x=(r()<0.5?33:67)+7*z;
+    else x=5+90*r();
+    if(shape==="right")x=x+5;if(shape==="left")x=x-5;
+    a.push(Math.max(0,Math.min(100,x)));
+  }
+  return a;
+}
+function histSVG(data,opt){
+  opt=opt||{};var w=640,h=opt.h||280,m={l:46,r:14,t:16,b:46};
+  var lo=opt.lo,hi=opt.hi,nb=opt.nb;var H=W.histogram(data,lo,hi,nb);
+  var maxc=Math.max.apply(null,H.bins);
+  var s=W.svg(w,h),sx=W.lin(lo,hi,m.l,w-m.r);
+  var yr=Math.max(maxc,opt.normMax||0)*1.12||1;var sy=W.lin(0,yr,h-m.b,m.t);
+  W.niceTicks(0,yr,4).forEach(function(t){s.line(m.l,sy(t),w-m.r,sy(t),"#e3e9ee");});
+  H.bins.forEach(function(c,i){
+    var x0=H.lo+i*H.bw,x1=x0+H.bw,col=opt.colorFn?opt.colorFn((x0+x1)/2,x0,x1):"#6aa9a7";
+    s.rect(sx(x0)+1,sy(c),sx(x1)-sx(x0)-2,h-m.b-sy(c),col);
+    if(opt.labels&&c>0)s.text((sx(x0)+sx(x1))/2,sy(c)-4,c,'text-anchor="middle" font-size="12" font-weight="700"');
+  });
+  if(opt.normal){
+    var pts=[],mu=W.mean(data),sd=W.sd(data);
+    for(var x=lo;x<=hi;x+=(hi-lo)/160)pts.push(sx(x).toFixed(1)+","+sy(data.length*H.bw*W.pdf(x,mu,sd)).toFixed(1));
+    s.add('<polyline points="'+pts.join(" ")+'" fill="none" stroke="#6b3fa0" stroke-width="2.5"/>');
+  }
+  W.xAxis(s,sx,h-m.b,opt.ticks||W.niceTicks(lo,hi,8),opt.xlabel||"");
+  W.yAxis(s,sy,m.l,W.niceTicks(0,yr,4),"מספר תצפיות");
+  if(opt.lines){
+    opt.lines.forEach(function(L){s.line(sx(L.x),m.t,sx(L.x),h-m.b,L.c,'stroke-width="3" '+(L.dash?'stroke-dasharray="7 5"':''));});
+  }
+  if(opt.legend){var lx2=w-m.r-8,ly=m.t+10;opt.legend.forEach(function(L,i){s.line(lx2-120,ly+i*20,lx2-96,ly+i*20,L.c,'stroke-width="3" '+(L.dash?'stroke-dasharray="7 5"':''));s.text(lx2-90,ly+4+i*20,L.t);});}
+  return s.html();
+}
+var lab={shape:"normal",data:[],r:W.rng(7)};
+(function(){
+  var box=el("lab-shapes");
+  Object.keys(SHAPES).forEach(function(k){var b=document.createElement("button");b.className="chip"+(k==="normal"?" on":"");b.textContent=SHAPES[k].name;b.dataset.k=k;box.appendChild(b);});
+  box.onclick=function(e){var b=e.target.closest(".chip");if(!b)return;$$(".chip",box).forEach(function(c){c.classList.remove("on");});b.classList.add("on");lab.shape=b.dataset.k;newLab();};
+  el("lab-n").oninput=function(){el("lab-nv").textContent=this.value;newLab();};
+  el("lab-norm").onchange=drawLab;el("lab-new").onclick=newLab;
+  function newLab(){lab.data=gen(lab.shape,+el("lab-n").value,lab.r);drawLab();}
+  function drawLab(){
+    var d=lab.data,mu=W.mean(d),md=W.median(d),sd=W.sd(d),sk=W.skew(d);
+    el("lab-chart").innerHTML=histSVG(d,{lo:0,hi:100,nb:25,normal:el("lab-norm").checked,xlabel:"ערך המשתנה",
+      lines:[{x:mu,c:"#d9731a"},{x:md,c:"#0b6e6e",dash:1}],legend:[{c:"#d9731a",t:"ממוצע"},{c:"#0b6e6e",dash:1,t:"חציון"}],
+      normMax:el("lab-norm").checked?d.length*4*W.pdf(mu,mu,sd):0});
+    el("lab-stats").innerHTML=[["ממוצע",W.fmt(mu,1)],["חציון",W.fmt(md,1)],["סטיית תקן",W.fmt(sd,1)],["אסימטריה",W.fmt(sk,2)],["ממוצע − חציון",W.fmt(mu-md,1)]].map(function(p){return '<div class="stat">'+p[0]+'<b>'+p[1]+'</b></div>';}).join("");
+    var v;
+    if(lab.shape==="bimodal")v="שתי פסגות: הממוצע נופל ״באמצע״, במקום שכמעט אין תצפיות, ולכן הוא לא מתאר אף אחת מהקבוצות.";
+    else if(sk>0.4)v="זנב ארוך ימינה: הערכים הגבוהים הבודדים ״מושכים״ את הממוצע מעל החציון.";
+    else if(sk<-0.4)v="זנב ארוך שמאלה: הערכים הנמוכים הבודדים ״מושכים״ את הממוצע מתחת לחציון.";
+    else v="בערך סימטרית: הממוצע והחציון כמעט זהים.";
+    el("lab-read").textContent=v;el("lab-ex").textContent=SHAPES[lab.shape].ex;
+  }
+  newLab();
+})();
+
+/* ---------- ממוצע מול חציון ---------- */
+(function(){
+  var base=[68,72,75,70,74,69,73,71,76,72,70,74,68,73,71];
+  function draw(){
+    var d=base.slice();if(el("out-on").checked)d.push(+el("out-v").value);
+    el("out-vv").textContent=el("out-v").value;
+    var mu=W.mean(d),md=W.median(d),w=640,h=170,m={l:20,r:20,t:20,b:44},lo=55,hi=195;
+    var sx=W.lin(lo,hi,m.l,w-m.r),s=W.svg(w,h),cnt={};
+    d.forEach(function(x,i){var k=Math.round(x/2);cnt[k]=(cnt[k]||0)+1;var y=h-m.b-9-(cnt[k]-1)*17;s.add('<circle cx="'+sx(x)+'" cy="'+y+'" r="7" fill="'+(el("out-on").checked&&i===d.length-1?"#b3261e":"#6aa9a7")+'"/>');});
+    s.line(sx(mu),m.t,sx(mu),h-m.b,"#d9731a",'stroke-width="3"');s.line(sx(md),m.t,sx(md),h-m.b,"#0b6e6e",'stroke-width="3" stroke-dasharray="7 5"');
+    s.text(sx(mu)+(mu>=md?6:-6),m.t+10,"ממוצע",'fill="#d9731a" font-weight="700" text-anchor="'+(mu>=md?"start":"end")+'"');
+    s.text(sx(md)+(mu>=md?-6:6),m.t+10,"חציון",'fill="#0b6e6e" font-weight="700" text-anchor="'+(mu>=md?"end":"start")+'"');
+    W.xAxis(s,sx,h-m.b,[60,80,100,120,140,160,180],"פעימות לדקה");
+    el("out-chart").innerHTML=s.html();
+    el("out-stats").innerHTML='<div class="stat">ממוצע<b>'+W.fmt(mu,1)+'</b></div><div class="stat">חציון<b>'+W.fmt(md,1)+'</b></div><div class="stat">מספר מטופלים<b>'+d.length+'</b></div>';
+  }
+  el("out-on").onchange=draw;el("out-v").oninput=draw;draw();
+})();
+
+/* ---------- אתגר זיהוי ---------- */
+(function(){
+  var r=W.rng(Date.now()%100000),cur=null,asked=0,right=0,answered=false;
+  var keys=["normal","right","left","bimodal"];
+  var box=el("g-opts");
+  keys.forEach(function(k){var b=document.createElement("button");b.className="chip";b.textContent=SHAPES[k].name;b.dataset.k=k;box.appendChild(b);});
+  function next(){cur=keys[Math.floor(r()*4)];answered=false;
+    el("g-chart").innerHTML=histSVG(gen(cur,350,r),{lo:0,hi:100,nb:25,h:210,xlabel:""});
+    el("g-msg").textContent="לחצו על אחת האפשרויות.";$$(".chip",box).forEach(function(c){c.classList.remove("on");});}
+  box.onclick=function(e){var b=e.target.closest(".chip");if(!b||answered)return;answered=true;asked++;
+    if(b.dataset.k===cur){right++;el("g-msg").textContent="✔ נכון! "+SHAPES[cur].name;}else el("g-msg").textContent="✘ לא בדיוק. זו הייתה: "+SHAPES[cur].name+". שימו לב לאן נמצא הזנב.";
+    el("g-score").textContent="ניקוד: "+right+" מתוך "+asked;};
+  el("g-next").onclick=next;next();
+})();
+
+/* ---------- מדגמים מוכנים ---------- */
+var SAMPLE1=[[1,24,0,74],[1,28,1,87],[0,23,2,81],[0,24,3,80],[1,20,0,72],[1,23,1,79],[0,23,1,81],[1,28,3,69],[1,24,0,71],[0,22,0,67],[1,28,3,85],[1,23,3,65],[0,25,1,86],[0,27,2,56],[0,24,1,92],[0,22,0,73],[0,23,2,79],[1,23,0,88],[0,24,3,66],[1,22,2,80],[0,24,1,60],[1,22,2,72],[1,23,2,76],[1,22,1,87],[0,22,2,78],[1,26,0,82],[0,22,3,72],[0,26,1,88],[1,25,2,73],[1,27,0,82],[1,24,1,74],[1,27,1,83],[0,20,2,57],[1,24,3,77],[0,25,2,81],[0,29,0,80],[1,27,3,84],[0,23,1,68],[1,25,2,68],[0,24,1,75],[1,25,0,87],[1,24,0,104],[1,23,2,71],[1,24,1,67],[1,22,0,86],[1,23,3,71],[0,22,3,68],[1,24,0,86],[0,29,3,75],[1,27,1,72],[1,22,3,71],[1,24,1,71],[1,21,0,77],[1,28,1,85],[1,25,1,80],[1,24,2,87],[1,25,0,86],[0,25,0,95],[0,27,2,97],[0,22,3,72],[1,22,2,70],[0,21,3,92],[1,18,1,82],[0,25,3,63],[0,26,1,84],[0,28,2,73],[0,20,3,67],[1,25,0,85],[0,30,1,81],[1,22,1,62],[1,23,0,85],[1,22,0,82],[1,24,2,63],[1,23,3,76],[0,25,1,87],[1,29,0,80],[1,18,1,73],[1,22,0,71],[0,25,3,68],[1,26,3,66]];/* [sex,age,activity,ppm] */
+var SAMPLE2=[8,2,7,4,7,3,3,8,12,1,4,4,5,12,2,2,3,3,2,2,7,1,26,11,5,2,2,2,1,4,2,1,2,2,2,1,2,1,11,1,1,2,7,5,2,3,2,3,6,13,9,2,2,8,10,5,5,8,5,2,12,5,3,4,6,3,2,21,1,5,5,2,2,3,1,1,3,2,2,4];
+(function(){
+  var cur=1,tabs=el("sm-tabs");
+  function vals(){return cur===1?SAMPLE1.map(function(r){return r[3];}):SAMPLE2.slice();}
+  function draw(){
+    var d=vals(),n=d.length,bw=+el("sm-bw").value;el("sm-bwv").textContent=bw;
+    var mn=Math.min.apply(null,d),mx=Math.max.apply(null,d),lo=cur===1?Math.floor((mn-1)/bw)*bw:0,hi=Math.ceil((mx+0.01)/bw)*bw,nb=Math.round((hi-lo)/bw);
+    var mu=W.mean(d),sd=W.sd(d),nm=el("sm-norm").checked?n*bw*W.pdf(mu,mu,sd):0;
+    el("sm-chart").innerHTML=histSVG(d,{lo:lo,hi:hi,nb:nb,normal:el("sm-norm").checked,normMax:nm,labels:true,xlabel:cur===1?"פעימות לדקה (PPM)":"משך שהייה (שעות)"});
+    el("sm-stats").innerHTML=[["n",n],["מינימום",mn],["מקסימום",mx]].map(function(p){return '<div class="stat">'+p[0]+'<b>'+p[1]+'</b></div>';}).join("");
+    var t;
+    if(cur===1){t='<tr><th>#</th><th>מין</th><th>גיל</th><th>פעילות</th><th>PPM</th></tr>';
+      SAMPLE1.map(function(r,i){return {c:"S"+("0"+(i+1)).slice(-2),r:r};}).sort(function(a,b){return a.r[3]-b.r[3]||a.c.localeCompare(b.c);}).forEach(function(o,i){t+="<tr><td>"+(i+1)+" ("+o.c+")</td><td>"+o.r[0]+"</td><td>"+o.r[1]+"</td><td>"+o.r[2]+"</td><td><b>"+o.r[3]+"</b></td></tr>";});}
+    else{t='<tr><th>#</th><th>שעות</th></tr>';W.sorted(SAMPLE2).forEach(function(v,i){t+="<tr><td>"+(i+1)+"</td><td><b>"+v+"</b></td></tr>";});}
+    el("sm-tbl").innerHTML=t;
+  }
+  tabs.onclick=function(e){var b=e.target.closest(".chip");if(!b)return;cur=+b.dataset.k;$$(".chip",tabs).forEach(function(c){c.classList.toggle("on",c===b);});el("sm-bw").value=cur===1?5:2;draw();};
+  el("sm-bw").oninput=draw;el("sm-norm").onchange=draw;draw();
+})();
+
+/* ---------- עקומה נורמלית ---------- */
+(function(){
+  function draw(){
+    var m=+el("n-m").value,s=Math.max(0.01,+el("n-s").value),x=+el("n-x").value,gt=el("n-dir").value==="gt";
+    var w=640,h=260,mg={l:20,r:20,t:14,b:56},lo=m-4*s,hi=m+4*s,sx=W.lin(lo,hi,mg.l,w-mg.r),top=W.pdf(m,m,s),sy=W.lin(0,top*1.1,h-mg.b,mg.t),sv=W.svg(w,h);
+    var pts=[],sh=[],N=200,a=gt?x:lo,b=gt?hi:x;
+    for(var i=0;i<=N;i++){var xx=lo+(hi-lo)*i/N;pts.push(sx(xx).toFixed(1)+","+sy(W.pdf(xx,m,s)).toFixed(1));}
+    if(b>a){sh.push(sx(Math.max(a,lo))+","+sy(0));for(i=0;i<=N;i++){xx=a+(b-a)*i/N;if(xx<lo||xx>hi)continue;sh.push(sx(xx).toFixed(1)+","+sy(W.pdf(xx,m,s)).toFixed(1));}sh.push(sx(Math.min(b,hi))+","+sy(0));
+      sv.add('<polygon points="'+sh.join(" ")+'" fill="#d9731a" fill-opacity=".45"/>');}
+    sv.add('<polyline points="'+pts.join(" ")+'" fill="none" stroke="#14213d" stroke-width="2.5"/>');
+    for(var k=-3;k<=3;k++){var xv=m+k*s;sv.line(sx(xv),sy(0),sx(xv),sy(W.pdf(xv,m,s)),k===0?"#0b6e6e":"#9aa7b3",'stroke-dasharray="5 4"');sv.text(sx(xv),h-mg.b+18,W.fmt(xv,2),'text-anchor="middle"');sv.text(sx(xv),h-mg.b+36,(k>0?"+":"")+k+"σ",'text-anchor="middle" fill="#5b6b7c" font-size="11"');}
+    if(x>=lo&&x<=hi)sv.line(sx(x),mg.t,sx(x),sy(0),"#b3261e",'stroke-width="3"');
+    sv.line(mg.l,sy(0),w-mg.r,sy(0),"#556");
+    el("n-chart").innerHTML=sv.html();
+    var z=(x-m)/s,p=gt?1-W.cdf(x,m,s):W.cdf(x,m,s);
+    el("n-read").innerHTML="ציון התקן של "+x+": z = ("+x+" − "+m+") / "+s+" = <b>"+W.fmt(z,2)+"</b> · השטח הכתום = <b>"+W.fmt(p*100,2)+"%</b> מהאוכלוסייה "+(gt?"מעל ":"מתחת ל-")+x+".";
+  }
+  ["n-m","n-s","n-x"].forEach(function(i){el(i).oninput=draw;});el("n-dir").onchange=draw;
+  $$("#w-norm .chip").forEach(function(c){c.onclick=function(){el("n-m").value=c.dataset.m;el("n-s").value=c.dataset.s;el("n-x").value=c.dataset.x;el("n-dir").value="gt";draw();};});
+  draw();
+})();
+
+/* ---------- רווח בר סמך מול משמעות קלינית ---------- */
+(function(){
+  function draw(){
+    var e=+el("c-e").value,l=+el("c-l").value,h=+el("c-h").value,D=+el("c-d").value;el("c-dv").textContent=D;
+    var ext=Math.max(Math.abs(l),Math.abs(h),D,5)*1.25,R=Math.ceil(ext/5)*5,w=640,ht=200,mg={l:20,r:20,t:34,b:44},sx=W.lin(-R,R,mg.l,w-mg.r),s=W.svg(w,ht);
+    s.rect(sx(-R),mg.t,sx(-D)-sx(-R),ht-mg.t-mg.b,"#e3f3e5");s.rect(sx(-D),mg.t,sx(D)-sx(-D),ht-mg.t-mg.b,"#eef1f4");s.rect(sx(D),mg.t,sx(R)-sx(D),ht-mg.t-mg.b,"#fbe4e2");
+    s.text((sx(-R)+sx(-D))/2,mg.t-8,"יתרון משמעותי לטיפול",'text-anchor="middle" font-size="12" fill="#2e7d32"');
+    s.text(sx(0),mg.t-8,"אין הבדל משמעותי קלינית",'text-anchor="middle" font-size="12" fill="#5b6b7c"');
+    s.text((sx(R)+sx(D))/2,mg.t-8,"החמרה משמעותית בטיפול",'text-anchor="middle" font-size="12" fill="#b3261e"');
+    s.line(sx(0),mg.t,sx(0),ht-mg.b,"#14213d",'stroke-dasharray="5 4" stroke-width="1.5"');
+    var y=(mg.t+ht-mg.b)/2;
+    s.line(sx(l),y,sx(h),y,"#1d4ed8",'stroke-width="5"');s.line(sx(l),y-12,sx(l),y+12,"#1d4ed8",'stroke-width="4"');s.line(sx(h),y-12,sx(h),y+12,"#1d4ed8",'stroke-width="4"');
+    s.add('<circle cx="'+sx(e)+'" cy="'+y+'" r="8" fill="#1d4ed8" stroke="#fff" stroke-width="2"/>');
+    W.xAxis(s,sx,ht-mg.b,W.niceTicks(-R,R,8),"הפרש בציון העייפות (טיפול − פלצבו)");
+    el("c-chart").innerHTML=s.html();
+    var inc0=l<=0&&h>=0,hitBen=l<-D,hitHarm=h>D,onlyMid=!hitBen&&!hitHarm;
+    var msg=["רווח הסמך <b>"+(inc0?"כולל":"אינו כולל")+"</b> את 0."];
+    msg.push(hitBen?"הוא מכסה גם ערכים של יתרון משמעותי לטיפול.":"הוא לא מגיע לאזור היתרון המשמעותי.");
+    msg.push(hitHarm?"הוא מכסה גם ערכים של החמרה משמעותית.":"הוא לא מגיע לאזור ההחמרה המשמעותית.");
+    if(onlyMid)msg.push("<b>כל</b> הערכים הסבירים נמצאים באזור שבו אין הבדל משמעותי קלינית.");
+    el("c-read").innerHTML=msg.join(" ");
+  }
+  ["c-e","c-l","c-h"].forEach(function(i){el(i).oninput=draw;});el("c-d").oninput=draw;
+  $$("#w-ci .chip").forEach(function(c){c.onclick=function(){el("c-e").value=c.dataset.e;el("c-l").value=c.dataset.l;el("c-h").value=c.dataset.h;draw();};});
+  draw();
+})();
+})();
+</script>
+<script>/* לוגיקה משותפת: כניסה (שם + ת"ז + Google), שמירה אוטומטית, התקדמות, הדפסה ל-PDF */
+(function () {
+  "use strict";
+  var CFG = Object.assign({ GOOGLE_CLIENT_ID: "", ALLOWED_EMAIL_DOMAIN: "", ALLOW_DEMO_LOGIN: true, STRICT_ID_CHECK: true, COURSE: "" }, window.EXERCISE_CONFIG || {});
+  var EX = document.body.dataset.ex, EXTITLE = document.body.dataset.title || document.title;
+
+  /* ---------- אחסון (עם גיבוי בזיכרון אם הדפדפן חוסם) ---------- */
+  var mem = {};
+  var store = {
+    get: function (k) { try { var v = localStorage.getItem(k); return v === null ? (mem[k] || null) : v; } catch (e) { return mem[k] || null; } },
+    set: function (k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { delete mem[k]; try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  window.StatStore = store;
+
+  var user = null;
+  try { user = JSON.parse(store.get("stat_user") || "null"); } catch (e) {}
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function validIL(id) {
+    id = String(id).replace(/\D/g, "");
+    if (id.length < 5 || id.length > 9) return false;
+    id = ("000000000" + id).slice(-9);
+    var s = 0;
+    for (var i = 0; i < 9; i++) { var n = +id[i] * ((i % 2) + 1); if (n > 9) n -= 9; s += n; }
+    return s % 10 === 0;
+  }
+  function jwt(t) {
+    var p = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    return JSON.parse(decodeURIComponent(atob(p).split("").map(function (c) { return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2); }).join("")));
+  }
+
+  /* ---------- מסך כניסה ---------- */
+  function buildGate() {
+    var g = document.createElement("div");
+    g.id = "gate";
+    g.innerHTML =
+      '<div class="box" role="dialog" aria-label="כניסה">' +
+      '<img src="' + (document.body.dataset.root || "") + 'img/logo.png" alt="הפקולטה לרפואה, אוניברסיטת בר-אילן">' +
+      "<h2>כניסה לתרגיל</h2><p class='sub'>" + esc(EXTITLE) + "</p>" +
+      '<label for="g-name">שם מלא</label><input id="g-name" type="text" autocomplete="name" placeholder="שם פרטי ושם משפחה">' +
+      '<label for="g-id">מספר תעודת זהות</label><input id="g-id" type="text" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="9 ספרות" style="direction:ltr;text-align:right">' +
+      '<div class="err" id="g-err" role="alert"></div>' +
+      (CFG.GOOGLE_CLIENT_ID ? '<div class="or">לאחר מילוי הפרטים — התחברו עם חשבון Google</div><div class="gbtn" id="g-google"></div>' : "") +
+      (!CFG.GOOGLE_CLIENT_ID || CFG.ALLOW_DEMO_LOGIN ? '<div class="or">' + (CFG.GOOGLE_CLIENT_ID ? "או" : "Google עדיין לא הוגדר") + '</div><button class="btn ghost" id="g-demo" style="width:100%">כניסה במצב בדיקה (ללא Google)</button>' : "") +
+      '<p class="small">הפרטים נשמרים רק בדפדפן שלכם ומודפסים בראש ה-PDF. הם לא נשלחים לשום שרת.</p></div>';
+    document.body.appendChild(g);
+    document.body.classList.add("locked");
+    var err = $("#g-err");
+    function read(requireOK) {
+      var name = $("#g-name").value.trim().replace(/\s+/g, " "), id = $("#g-id").value.replace(/\D/g, "");
+      if (name.split(" ").length < 2 || name.length < 4) { err.textContent = "נא לכתוב שם מלא (שם פרטי ושם משפחה)."; return null; }
+      if (CFG.STRICT_ID_CHECK ? !validIL(id) : id.length < 5) { err.textContent = "מספר תעודת הזהות אינו תקין — בדקו שוב."; return null; }
+      err.textContent = ""; return { name: name, id: id };
+    }
+    function done(u) { user = u; store.set("stat_user", JSON.stringify(u)); g.remove(); document.body.classList.remove("locked"); start(); }
+    var demo = $("#g-demo");
+    if (demo) demo.onclick = function () { var r = read(); if (r) done({ name: r.name, id: r.id, email: "", verified: false, at: new Date().toISOString() }); };
+    if (CFG.GOOGLE_CLIENT_ID) {
+      var s = document.createElement("script");
+      s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+      s.onload = function () {
+        try {
+          google.accounts.id.initialize({
+            client_id: CFG.GOOGLE_CLIENT_ID,
+            callback: function (resp) {
+              var r = read(); if (!r) return;
+              var p; try { p = jwt(resp.credential); } catch (e) { err.textContent = "ההתחברות ל-Google נכשלה."; return; }
+              if (CFG.ALLOWED_EMAIL_DOMAIN && !(p.email || "").toLowerCase().endsWith("@" + CFG.ALLOWED_EMAIL_DOMAIN.toLowerCase())) {
+                err.textContent = "יש להתחבר עם חשבון מהדומיין " + CFG.ALLOWED_EMAIL_DOMAIN; return;
+              }
+              done({ name: r.name, id: r.id, email: p.email || "", verified: true, at: new Date().toISOString() });
+            }
+          });
+          google.accounts.id.renderButton($("#g-google"), { theme: "outline", size: "large", text: "signin_with", locale: "he", width: 300 });
+        } catch (e) { err.textContent = "לא ניתן לטעון את Google. נסו לרענן את הדף."; }
+      };
+      s.onerror = function () { err.textContent = "אין חיבור ל-Google. בדקו את החיבור לאינטרנט."; };
+      document.head.appendChild(s);
+    }
+  }
+
+  /* ---------- שדות, שמירה, התקדמות ---------- */
+  var KEY = function () { return "stat:" + EX + ":" + user.id; };
+  var saveTimer, groups = {};
+
+  function collect() {
+    $$("[data-save]").forEach(function (el) {
+      var k = el.type === "radio" ? el.name : el.id;
+      if (!k) return;
+      (groups[k] = groups[k] || []).push(el);
+    });
+  }
+  function val(k) {
+    var els = groups[k];
+    if (els[0].type === "radio") { var c = els.filter(function (e) { return e.checked; })[0]; return c ? c.value : ""; }
+    return els[0].value;
+  }
+  function setVal(k, v) {
+    var els = groups[k]; if (!els) return;
+    if (els[0].type === "radio") els.forEach(function (e) { e.checked = e.value === v; });
+    else els[0].value = v;
+  }
+  function sync() {
+    $$(".opt").forEach(function (o) { var i = $("input", o); o.classList.toggle("checked", !!(i && i.checked)); });
+    $$("textarea[data-save]").forEach(function (t) {
+      t.style.height = "auto"; t.style.height = Math.max(112, t.scrollHeight + 2) + "px";
+      var m = t.nextElementSibling; if (m && m.classList.contains("print-mirror")) m.textContent = t.value;
+    });
+  }
+  function progress() {
+    var keys = Object.keys(groups), done = 0;
+    keys.forEach(function (k) { if (String(val(k)).trim() !== "") done++; });
+    var pct = keys.length ? Math.round(100 * done / keys.length) : 0;
+    var b = $(".progress .bar i"); if (b) b.style.width = pct + "%";
+    var t = $(".progress small"); if (t) t.textContent = "מולאו " + done + " מתוך " + keys.length + " שדות";
+    return { done: done, total: keys.length, pct: pct };
+  }
+  function save() {
+    var o = {}; Object.keys(groups).forEach(function (k) { o[k] = val(k); });
+    var p = progress(); o.__pct = p.pct;
+    store.set(KEY(), JSON.stringify(o));
+    var s = $(".saved"); if (s) { s.textContent = "✓ נשמר"; clearTimeout(saveTimer); saveTimer = setTimeout(function () { s.textContent = ""; }, 1800); }
+  }
+  function load() {
+    var o = {}; try { o = JSON.parse(store.get(KEY()) || "{}"); } catch (e) {}
+    Object.keys(o).forEach(function (k) { if (k.indexOf("__") !== 0) setVal(k, o[k]); });
+    $$("[data-save]").forEach(function (el) { el.dispatchEvent(new Event("restored")); });
+  }
+
+  function start() {
+    // top bar identity + print header
+    var who = $(".topbar .who");
+    if (who) who.innerHTML = "<b>" + esc(user.name) + "</b> · ת״ז " + esc(user.id) + (user.email ? "<br>" + esc(user.email) : "") + ' · <a href="#" id="switch">החלפת משתמש</a>';
+    var sw = $("#switch"); if (sw) sw.onclick = function (e) { e.preventDefault(); store.del("stat_user"); location.reload(); };
+    var ph = $(".print-head");
+    if (ph) {
+      var d = new Date().toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" });
+      ph.querySelector(".ph-info").innerHTML =
+        "<tr><td>שם:</td><td><b>" + esc(user.name) + "</b></td><td>ת״ז:</td><td><b>" + esc(user.id) + "</b></td></tr>" +
+        "<tr><td>מייל:</td><td>" + (user.email ? esc(user.email) + " (Google)" : "—") + "</td><td>תאריך:</td><td>" + d + "</td></tr>";
+    }
+    // mirrors
+    $$("textarea[data-save]").forEach(function (t) {
+      if (!(t.nextElementSibling && t.nextElementSibling.classList.contains("print-mirror"))) {
+        var m = document.createElement("div"); m.className = "print-mirror"; t.parentNode.insertBefore(m, t.nextSibling);
+      }
+    });
+    collect(); load(); sync(); progress();
+    document.addEventListener("input", function (e) { if (e.target.matches("[data-save]")) { sync(); save(); } });
+    document.addEventListener("change", function (e) { if (e.target.matches("[data-save]")) { sync(); save(); } });
+    window.addEventListener("resize", sync);
+    if (window.ExerciseReady) window.ExerciseReady(user);
+    // print
+    $$("[data-print]").forEach(function (b) { b.onclick = askPrint; });
+  }
+
+  var dlg;
+  function askPrint() {
+    sync(); var p = progress();
+    if (p.done >= p.total) return doPrint();
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.innerHTML = '<h3 style="margin-top:0">לא כל השדות מולאו</h3><p id="dlg-t"></p><div class="row"><button class="btn ghost" value="back">חזרה לתרגיל</button><button class="btn" value="go">שמירה כ-PDF בכל זאת</button></div>';
+      document.body.appendChild(dlg);
+      dlg.addEventListener("click", function (e) { var v = e.target.value; if (!v) return; dlg.close(); if (v === "go") doPrint(); });
+    }
+    $("#dlg-t", dlg).textContent = "נותרו " + (p.total - p.done) + " שדות ריקים מתוך " + p.total + ". אפשר להמשיך ולשמור כך, או לחזור ולהשלים.";
+    dlg.showModal();
+  }
+  function doPrint() {
+    var old = document.title;
+    document.title = "תרגיל " + EX + " - " + user.name + " - " + user.id;
+    var restore = function () { document.title = old; window.removeEventListener("afterprint", restore); };
+    window.addEventListener("afterprint", restore); setTimeout(restore, 60000);
+    setTimeout(function () { window.print(); }, 60);
+  }
+
+  /* ---------- הגדלת תמונות ---------- */
+  document.addEventListener("click", function (e) {
+    var im = e.target.closest && e.target.closest("figure img");
+    if (im) {
+      var lb = $("#lightbox");
+      if (!lb) { lb = document.createElement("div"); lb.id = "lightbox"; lb.innerHTML = '<button class="x" aria-label="סגירה">✕</button><img alt="">'; document.body.appendChild(lb); lb.addEventListener("click", function () { lb.classList.remove("on"); }); }
+      $("img", lb).src = im.src; $("img", lb).alt = im.alt; lb.classList.add("on");
+    }
+  });
+
+  window.StatUser = function () { return user; };
+  if (user) start(); else buildGate();
+})();
+</script>
+</body>
+</html>
