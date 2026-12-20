@@ -6,23 +6,56 @@
 <title>תרגולי סטטיסטיקה לרפואנים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared/exercise.css">
+<style>
+:root{--ink:#14213d;--muted:#5b6b7c;--bg:#f3f6f9;--card:#fff;--line:#d9e1e8;--primary:#0b6e6e;--primary-d:#084f4f;--primary-l:#e3f3f2;--accent:#d9731a;--accent-l:#fdf0e3;--ok:#2e7d32}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Heebo","Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6}
+.top{background:linear-gradient(135deg,#0b6e6e 0%,#0a4f5c 55%,#14213d 100%);color:#fff;padding:34px 20px 70px}
+.top-in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:22px}
+.logo{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 4px 18px rgba(0,0,0,.18);flex:none}
+.logo img{display:block;height:64px;width:auto}
+.top h1{margin:0 0 6px;font-size:2rem;font-weight:800;line-height:1.2}
+.top p{margin:0;opacity:.92;max-width:560px}
+.wrap{max-width:980px;margin:-44px auto 40px;padding:0 20px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.step{background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(20,33,61,.06),0 4px 14px rgba(20,33,61,.08);padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:.95rem}
+.step i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--primary-l);color:var(--primary-d);font-style:normal;font-weight:800;display:grid;place-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.ex-card{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;color:inherit;text-decoration:none;box-shadow:0 1px 2px rgba(20,33,61,.05);transition:transform .15s,box-shadow .15s,border-color .15s}
+.ex-card:hover,.ex-card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 26px rgba(20,33,61,.13);border-color:var(--primary);outline:none}
+.ex-card .n{width:42px;height:42px;border-radius:12px;background:var(--primary);color:#fff;font-weight:800;font-size:1.25rem;display:grid;place-items:center;margin-bottom:6px}
+.ex-card h3{margin:0;font-size:1.15rem;font-weight:700;line-height:1.3}
+.ex-card p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.ex-card .st{margin-top:10px;font-size:.85rem;font-weight:500;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ex-card .st b{color:var(--primary-d);font-weight:700}
+.ex-card .go{color:var(--primary);font-weight:700}
+.bar{height:6px;border-radius:6px;background:#e6ecf1;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.tip{margin-top:26px;background:var(--accent-l);border:1px solid #f1d4b3;border-radius:14px;padding:14px 18px;font-size:.95rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px}
+footer a{color:var(--muted)}
+@media(max-width:700px){.top{padding:24px 16px 64px}.top-in{flex-direction:column;align-items:flex-start;gap:14px}.top h1{font-size:1.55rem}.steps{grid-template-columns:1fr}.logo img{height:52px}}
+</style>
 </head>
 <body>
-<div class="wrap">
-  <header class="hero" style="padding-top:36px">
-    <img src="img/logo.png" alt="הפקולטה לרפואה, אוניברסיטת בר-אילן">
-    <div><h1>תרגולי סטטיסטיקה לרפואנים</h1><p>בחרו תרגיל. התשובות נשמרות אוטומטית במכשיר, ובסיום שומרים כ-PDF ומגישים במודל.</p></div>
-  </header>
-  <div class="grid" id="grid"></div>
-  <p style="text-align:center;margin-top:24px"><a href="privacy.html">מדיניות פרטיות</a></p><div class="card info" style="margin-top:28px">
-    <b>טיפ:</b> מומלץ לפתוח את הדף בדפדפן עצמו (Chrome / Safari) ולא מתוך האפליקציה של מודל. אם עובדים משני מכשירים — התשובות נשמרות בכל מכשיר בנפרד.
+<header class="top"><div class="top-in">
+  <div class="logo"><img src="data:image/png;base64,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" alt="הפקולטה לרפואה, אוניברסיטת בר-אילן"></div>
+  <div><h1>תרגולי סטטיסטיקה לרפואנים</h1><p>חמישה תרגילים אינטראקטיביים. עונים ישירות בדף, משחקים בכלים כדי להבין את הרעיונות, ובסוף שומרים כ-PDF.</p></div>
+</div></header>
+<main class="wrap">
+  <div class="steps">
+    <div class="step"><i>1</i><span>בוחרים תרגיל ונכנסים עם שם ות״ז</span></div>
+    <div class="step"><i>2</i><span>עונים בדף – הכול נשמר אוטומטית</span></div>
+    <div class="step"><i>3</i><span>״שמירה כ-PDF״ והגשה במודל</span></div>
   </div>
-</div>
+  <div class="grid" id="grid"></div>
+  <div class="tip"><b>טיפ:</b> מומלץ לפתוח בדפדפן עצמו (Chrome / Safari) ולא מתוך האפליקציה של מודל. התשובות נשמרות בכל מכשיר בנפרד – לפני סגירת הדף או ניקוי הדפדפן, לחצו על <b>״⬇ גיבוי למכשיר״</b> בסרגל העליון של התרגיל.</div>
+  <footer><a href="privacy.html">מדיניות פרטיות</a></footer>
+</main>
 <script>
 (function(){
   var EX=[
-    ["1","דופק והיפותירואידיזם","סוגי משתנים, התפלגויות, התפלגות נורמלית, רווח בר סמך. כולל מעבדת התפלגויות אינטראקטיבית."],
+    ["1","דופק והיפותירואידיזם","סוגי משתנים, התפלגויות, התפלגות נורמלית ורווח בר סמך. כולל מעבדת התפלגויות אינטראקטיבית."],
     ["2","רווח בר סמך, p-value, t-test","קריאת תוצאות ממאמרי קורונה: משמעות רווח הסמך וה-p, וגודל המדגם."],
     ["3","התאמת מבחנים לשאלה מחקרית","איזה מבחן מתאים לאיזה משתנה והתפלגות, בעזרת גרפים ממאמרים."],
     ["4","רגרסיות","לינארית פשוטה ומרובת משתנים, לוגיסטית, OR וטבלת 2×2."],
@@ -33,7 +66,9 @@
   EX.forEach(function(e){
     var pct=null;if(u){try{var o=JSON.parse(st("stat:"+e[0]+":"+u.id)||"null");if(o&&o.__pct!=null)pct=o.__pct;}catch(x){}}
     var a=document.createElement("a");a.className="ex-card";a.href="ex"+e[0]+".html";
-    a.innerHTML='<div class="n">'+e[0]+'</div><h3>'+e[1]+'</h3><p>'+e[2]+'</p><div class="st">'+(pct==null?"טרם התחלתם":"מולאו "+pct+"% מהשדות")+'</div>';
+    a.innerHTML='<div class="n">'+e[0]+'</div><h3>'+e[1]+'</h3><p>'+e[2]+'</p>'+
+      '<div class="st"><span>'+(pct==null?"טרם התחלתם":"מולאו <b>"+pct+"%</b> מהשדות")+'</span><span class="go">'+(pct==null?"התחלה":"המשך")+' ←</span></div>'+
+      (pct==null?"":'<div class="bar"><i style="width:'+pct+'%"></i></div>');
     g.appendChild(a);
   });
 })();
